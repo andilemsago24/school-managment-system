@@ -1,9 +1,9 @@
+import type { NextConfig } from "next";
 
-const nextConfig = {
+const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
-    "/**": ["./generated/prisma/**/*"],
+    "/**/*": ["./generated/prisma/**/*"],
   },
 };
 
 export default nextConfig;
-
