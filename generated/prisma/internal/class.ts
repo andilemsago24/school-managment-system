@@ -51,7 +51,6 @@ const config: runtime.GetPrismaClientConfig = {
     "db"
   ],
   "activeProvider": "postgresql",
-  "postinstall": false,
   "inlineDatasources": {
     "db": {
       "url": {
@@ -60,8 +59,8 @@ const config: runtime.GetPrismaClientConfig = {
       }
     }
   },
-  "inlineSchema": "generator client {\n  provider      = \"prisma-client\"\n  output        = \"../generated/prisma\"\n  binaryTargets = [\"native\", \"rhel-openssl-3.0.x\"]\n}\n\ndatasource db {\n  provider = \"postgresql\"\n  url      = env(\"DATABASE_URL\")\n}\n\nmodel Student {\n  id        String   @id @default(cuid())\n  firstName String\n  lastName  String\n  email     String   @unique\n  course    String?\n  createdAt DateTime @default(now())\n}\n",
-  "inlineSchemaHash": "4d68cef717977b631dfb17da884f785a8b3e4b1559f29a83af683f84b5e6a468",
+  "inlineSchema": "generator client {\n  provider      = \"prisma-client\"\n  output        = \"../generated/prisma\"\n  binaryTargets = [\"native\", \"rhel-openssl-3.0.x\"]\n}\n\ndatasource db {\n  provider  = \"postgresql\"\n  url       = env(\"DATABASE_URL\")\n  directUrl = env(\"DIRECT_URL\")\n}\n\nmodel Student {\n  id        String   @id @default(cuid())\n  firstName String\n  lastName  String\n  email     String   @unique\n  course    String?\n  createdAt DateTime @default(now())\n}\n",
+  "inlineSchemaHash": "8410042d936ec53154e9dc9152b13420491088353aaac69ca460cc140507f8b3",
   "copyEngine": true,
   "runtimeDataModel": {
     "models": {},
